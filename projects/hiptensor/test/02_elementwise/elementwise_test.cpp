@@ -59,7 +59,8 @@ namespace hiptensor
     bool PermutationTest::checkDevice(hiptensorDataType_t datatype) const
     {
         return (isF16Supported() && (datatype == HIPTENSOR_R_16F))
-               || (isF32Supported() && (datatype == HIPTENSOR_R_32F));
+               || (isF32Supported() && (datatype == HIPTENSOR_R_32F))
+               || (isF64Supported() && (datatype == HIPTENSOR_R_64F));
     }
 
     bool PermutationTest::checkSizes() const
@@ -177,9 +178,9 @@ namespace hiptensor
         auto op = operators[0];
         EXPECT_TRUE((op == HIPTENSOR_OP_IDENTITY) || (op == HIPTENSOR_OP_NEG));
 
-        EXPECT_EQ(dataTypes.size(), 2); // HIPTENSOR_R_16F or HIPTENSOR_R_32F
+        EXPECT_EQ(dataTypes.size(), 2); // HIPTENSOR_R_16F, HIPTENSOR_R_32F, or HIPTENSOR_R_64F
         auto abDataType = dataTypes[0];
-        EXPECT_TRUE((abDataType == HIPTENSOR_R_16F) || (abDataType == HIPTENSOR_R_32F));
+        EXPECT_TRUE((abDataType == HIPTENSOR_R_16F) || (abDataType == HIPTENSOR_R_32F) || (abDataType == HIPTENSOR_R_64F));
 
         mRunFlag &= checkDevice(abDataType);
 

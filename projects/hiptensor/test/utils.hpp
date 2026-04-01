@@ -176,7 +176,17 @@ inline bool isF64Supported()
 
     return (deviceName.find("gfx90a") != std::string::npos)
            || (deviceName.find("gfx942") != std::string::npos)
-           || (deviceName.find("gfx950") != std::string::npos);
+           || (deviceName.find("gfx950") != std::string::npos)
+           || (deviceName.find("gfx1100") != std::string::npos)
+           || (deviceName.find("gfx1101") != std::string::npos)
+           || (deviceName.find("gfx1102") != std::string::npos)
+           || (deviceName.find("gfx1103") != std::string::npos)
+           || (deviceName.find("gfx1150") != std::string::npos)
+           || (deviceName.find("gfx1151") != std::string::npos)
+           || (deviceName.find("gfx1152") != std::string::npos)
+           || (deviceName.find("gfx1153") != std::string::npos)
+           || (deviceName.find("gfx1200") != std::string::npos)
+           || (deviceName.find("gfx1201") != std::string::npos);
 }
 
 inline bool isF16F16MatrixCoreSupported()
